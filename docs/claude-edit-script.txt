@@ -1,0 +1,24 @@
+You are editing a React + Tailwind Electron-Vite app.
+
+Perform ONLY these exact changes, nothing else.
+
+1) File: src/renderer/src/components/InputBar.tsx
+- Remove any `items-end`, `h-20`, duplicate accessory wrappers, and any `size="icon"` usage.
+- Left slot: one wrapper `<div className="flex items-center gap-2 shrink-0" style={{ height: controlHeight }}>`.
+- Right slot: same as left.
+- Textarea: ensure `min-h-0 px-0 py-0 w-full resize-none outline-none border-0` and no other height. Keep `rows={1}`.
+- Send button: single `style={{ height: controlHeight, width: controlHeight }}` and classes `inline-flex items-center justify-center rounded-full p-0`.
+- Do not add margins or transforms anywhere inside the bar.
+- Do not import or use a shared `Textarea` or `Button` that sets sizes.
+
+2) File: src/renderer/src/components/ui/textarea.tsx
+- Set default `min-h-0`. Add an opt-in boolean prop `roomy` that applies `min-h-[80px]` only when `roomy` is true.
+
+3) File: src/renderer/src/components/ChatInterface.tsx
+- Where the input bar is rendered, set `controlHeight={44}`.
+- Remove `size="icon"` from any accessory elements passed into the bar. Ensure accessories have no `h-*` or vertical margins.
+
+4) Commit message
+"Lock input-bar contract: one height token, centered container, no globals"
+
+After changes, verify in DevTools: textarea, left slot, right slot, and send button all compute to 44px; parent shows align-items:center; no element has min-height > 44px.

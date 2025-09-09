@@ -1,0 +1,45 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "include": [
+    "src/renderer/src/env.d.ts",
+    "src/renderer/src/**/*",
+    "src/renderer/src/**/*.vue",
+    "src/preload/*.d.ts",
+    "src/utils/**/*",
+    "src/types/**/*",
+    "src/shared/**/*"
+  ],
+  "exclude": [
+    "src/renderer/src/components/removed_in_phase2/**/*",
+    "src/renderer/src/components/test/**/*",
+    "src/renderer/src/components/memory/**/*",
+    "src/renderer/src/components/sidebar/**/*",
+    "src/renderer/src/hooks/useCanvasChatIntegration.ts",
+    "node_modules"
+  ],
+  "compilerOptions": {
+    "types": ["react", "react-dom"],
+    "typeRoots": ["./node_modules/@types"],
+    "composite": true,
+    "baseUrl": ".",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "strict": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    "paths": {
+      "@utils/*": [
+        "src/utils/*"
+      ],
+      "@renderer/*": [
+        "src/renderer/src/*"
+      ],
+      "@/*": [
+        "src/renderer/src/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ]
+    }
+  }
+}

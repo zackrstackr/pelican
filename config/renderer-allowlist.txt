@@ -1,0 +1,23 @@
+# Allowlist for Node global string matches in renderer bundle
+# Lines are regex patterns applied to the matched line content only.
+# Be precise; prefer anchored or specific expressions.
+
+# Defensive checks for Node env in Monaco/VSCode utilities
+^\s*if \(typeof \$?globalThis\.vscode !== 'undefined'
+^\s*\$?globalThis\.vscode\.process
+^\s*else if \(typeof process !== 'undefined'
+process\?\.versions\?\.node
+return process\.(platform|arch|cwd)\(\)
+
+# VSBuffer node-bridge guards
+^\s*const hasBuffer = typeof Buffer !== "undefined";
+Buffer\.(isBuffer|from)\(
+VSBuffer
+
+# Misc words that contain 'process' but are not Node global usage
+server-process
+the AST parsing process
+Schedule a process to run on the next frame
+frameSteps\.[a-z]+\.process\(
+\bprocess AI response
+

@@ -1,0 +1,16 @@
+/* Placeholder for magic-ui styles.
+   The original file was referenced but missing after migration.
+   Keep this file lightweight; integrate your design system CSS here if needed. */
+
+:root {
+  --magic-accent: #7c3aed;
+  --magic-bg: #0b0b0f;
+}
+
+.magic-accent { color: var(--magic-accent); }
+.magic-bg { background-color: var(--magic-bg); }
+
+/* Simple fade-in utility */
+.magic-fade-in { animation: magicFadeIn 200ms ease-out; }
+@keyframes magicFadeIn { from { opacity: 0 } to { opacity: 1 } }
+

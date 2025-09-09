@@ -1,0 +1,11 @@
+# CODEOWNERS
+# Replace placeholder teams with GitHub handles for your org.
+
+/src/main/ @owners-main
+/src/preload/ @owners-preload
+/src/renderer/ @owners-renderer
+/src/shared/ @owners-shared
+
+/docs/ @owners-shared
+/.github/ @owners-main
+

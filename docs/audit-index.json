@@ -1,0 +1,13 @@
+{
+  "generated_at": "2025-09-05T07:18:17.414564Z",
+  "patterns": [
+    "items-end",
+    "h-20",
+    "min-h-[80px]",
+    "translate-y-*",
+    "mt-*",
+    "mb-*",
+    "pb-*",
+    "size='icon'"
+  ]
+}

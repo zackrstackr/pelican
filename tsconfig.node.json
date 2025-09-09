@@ -1,0 +1,37 @@
+{
+  "include": [
+    "electron.vite.config.*",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/types/**/*",
+    "src/shared/**/*"
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "dist",
+    "out",
+    "src/main/legacy_handlers_backup/**/*",
+    "src/main/to_be_implemented/**/*"
+  ],
+  "compilerOptions": {
+      "target": "ESNext",
+      "lib": ["ESNext", "WebWorker"],
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "types": ["node", "electron", "electron-vite/node"],
+      "composite": true,
+      "declaration": true,
+      "noEmit": false,
+      "skipLibCheck": true,
+      "baseUrl": ".",
+      "paths": {
+          "@main/*": ["src/main/*"],
+          "@services/*": ["src/main/services/*"],
+          "@utils/*": ["src/main/utils/*"],
+          "@core/*": ["src/main/core/*"],
+          "@types/*": ["src/types/*"],
+          "@shared/*": ["src/shared/*"]
+      }
+  }
+}

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck (node + web)
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Check API parity
+        run: npm run check-parity
+
+      - name: Check main console usage
+        run: npm run check-console
+
+      - name: Verify (phase checks)
+        run: npm run verify:all
+
+      - name: Check result consistency
+        run: npm run check:result-consistency
+
+      - name: Check renderer Node API usage
+        run: npm run check:renderer-node
+
+      - name: Guard InputBar
+        run: npm run check:inputbar
+
+      - name: Build app
+        run: npm run build
+
+      - name: Scan renderer bundle for Node globals
+        run: npm run scan:renderer-bundle
